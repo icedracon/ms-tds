@@ -82,6 +82,7 @@ impl ServerCertVerifier for NoCertVerify {
 /// using the pure-Rust `ring` crypto provider (the crate refuses to bring in
 /// `aws-lc-rs` / cmake / nasm on Windows).
 pub fn client_config_trust_any() -> Arc<rustls::ClientConfig> {
+    #[allow(deprecated)]
     let provider = rustls::crypto::ring::default_provider();
     let cfg = rustls::ClientConfig::builder_with_provider(Arc::new(provider))
         .with_safe_default_protocol_versions()
