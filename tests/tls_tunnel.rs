@@ -103,6 +103,7 @@ fn build_server_config() -> Arc<ServerConfig> {
     let key_bytes = ca.key_pair.serialize_der();
     let key_der: PrivateKeyDer<'static> = PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(key_bytes));
 
+    #[allow(deprecated)]
     let provider = tokio_rustls::rustls::crypto::ring::default_provider();
     let cfg = ServerConfig::builder_with_provider(Arc::new(provider))
         .with_safe_default_protocol_versions()
